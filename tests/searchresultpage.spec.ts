@@ -1,0 +1,79 @@
+import {test, expect} from '../src/fixtures/pageFixtures';
+
+
+test.beforeEach(async({loginP, homeP})=>{
+    await loginP.goToLoginPage();
+    await loginP.doLogin(process.env.APP_USERNAME!,process.env.PASSWORD!);
+    await homeP.doSearch('macbook'); 
+
+})
+
+
+test('verify the header after landing on product page test', async({homeP, searchresultP}) => {
+
+   // await homeP.doSearch('samsang')
+    let resultHeader = await searchresultP.getResultPageHeader('macbook');
+    console.log('Result Page Header is : ', resultHeader);
+    expect(resultHeader).toBe('Search - macbook');
+})
+
+
+test('verify the product count test', async({searchresultP}) =>{
+
+    let productCount = await searchresultP.getSearchResultProductsCount();
+    console.log('Product Count : ', productCount);
+    expect(productCount).toBe(3);
+
+})
+
+
+test('click the product link test', async({searchresultP, page}) => {
+
+    await searchresultP.doClickOnProductLink('MacBook Pro');
+   
+    let productPageTitle = await page.title();
+    console.log('Product Page Title : ', productPageTitle);
+    expect(productPageTitle).toBe('MacBook Pro')
+})
+
+
+test('verify the product header', async({searchresultP,productinfoP, page}) => {
+
+
+    await searchresultP.doClickOnProductLink('MacBook Pro');
+     let productPageTitle = await page.title();
+     console.log('Actual Product Page title: ' , productPageTitle);
+     expect(productPageTitle).toBe('MacBook Pro');
+
+
+})
+
+test('verify the logo test', async({baseP}) => {
+    let isLogoVisible = await baseP.islogoVisible();
+    expect(isLogoVisible).toBeTruthy();
+});
+
+test('verify the SearchBox test', async({baseP}) => {
+    let isSearchBoxVisible = await baseP.isSearchBoxVisible();
+    expect(isSearchBoxVisible).toBeTruthy();
+});
+
+test('verify the SearchIcon test', async({baseP}) => {
+    let isSearchIconVisible = await baseP.isSearchIconVisible();
+    expect(isSearchIconVisible).toBeTruthy();
+});
+
+test('verify the Currency test', async({baseP}) => {
+    let isCurrencyVisible = await baseP.isCurrencyVisible();
+    expect(isCurrencyVisible).toBeTruthy();
+});
+
+test('verify the cart test', async({baseP}) => {
+    let isCartoVisible = await baseP.isCartVisible();
+    expect(isCartoVisible).toBeTruthy();
+});
+
+test('verify the footer test', async({baseP}) => {
+    let footCount = await baseP.footerCount();
+    expect(footCount).toBe(15);
+});

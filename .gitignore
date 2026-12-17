@@ -1,0 +1,23 @@
+node_modules
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+/reports/
+reporting-labs/
+allure-results/
+allure-report/
+
+#env files
+
+config/.env.*
+
+#build
+
+dist/
+
+#DS files
+.DS_Store
+
+reporting-labs.history.json
