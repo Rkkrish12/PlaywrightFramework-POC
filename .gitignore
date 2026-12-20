@@ -1,23 +1,38 @@
-node_modules
+
+# Playwright
+node_modules/
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
 /reports/
-reporting-labs/
-allure-results/
-allure-report/
+/reporting-labs/
+/allure-report/
+/allure-results/
+reporting-labs.history.json
 
-#env files
-
+# env files (credentials)
 config/.env.*
+!config/.env.example
 
-#build
-
+# build
 dist/
 
-#DS files
-.DS_Store
+# auth
+src/data/auth.json
 
-reporting-labs.history.json
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
+
+# misc
+*.tgz
