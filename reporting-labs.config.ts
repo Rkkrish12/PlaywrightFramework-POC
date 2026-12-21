@@ -22,15 +22,15 @@ const config: ReportingLabsOptions = {
   // ── Header details ───────────────────────────────────────────────────────────
   // project: { name: 'ShopLite Web', version: '2.4.0', team: 'QA Platform', url: 'https://shoplite.example.com', description: '' },
   metadata: {                                         // chips in the header; `build` also labels the run in the trend
-    env: process.env.TEST_ENV ?? 'local',
+    env: process.env.ENV ?? 'local',
     // build: process.env.BUILD_NUMBER ?? 'local',     // when missing, the CI run number is used
     // branch: process.env.GIT_BRANCH ?? 'main',
   },
   // env: { 'App version': '2.4.0', 'Test data': 'staging-seed-12' },   // extra rows on the Environment card
 
   // ── Output ───────────────────────────────────────────────────────────────────
-  // outputFolder: 'reporting-labs',                  // where index.html and copied attachments go
-  // outputFile: 'index.html',
+   outputFolder: 'reporting-labs',                  // where index.html and copied attachments go
+   outputFile: 'index.html',
   // emitJson: true,                                // also write report.json (used by `reporting-labs merge` for sharded runs)
   // embedAttachments: true,                          // inline screenshots as base64: one file, opens anywhere
   // embedLimit: 2 * 1024 * 1024,                     // attachments bigger than this (bytes) are copied as files
