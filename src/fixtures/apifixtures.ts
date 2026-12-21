@@ -10,7 +10,7 @@ type ApiFixtures = {
  export let test = baseTest.extend<ApiFixtures>({
      
     apiClient: async({request} , use)=> {
-         let apiClient = new APIClient(request, process.env.API_BASE_URL!); // Use ! , juz to avaoid the error
+         let apiClient = new APIClient(request, process.env.GOREST_API_BASE_URL!); // Use ! , juz to avaoid the error
          await use(apiClient)
     }
  })

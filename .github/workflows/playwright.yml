@@ -69,7 +69,8 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
           API_TOKEN: ${{ secrets.API_TOKEN }}
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
           OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
