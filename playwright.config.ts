@@ -17,7 +17,7 @@ import reportingLabs from './reporting-labs.config';
 // npm install dotenv to maintain the config
 // ENV=qa npx playwright test (giving environment while runtime)
 
-const ENV = process.env.ENV || "qa";
+const ENV = (process.env.ENV || "qa").toLowerCase();
 console.log('Running Test on Environment', ENV);
 dotenv.config({path : `\config/.env.${ENV}`});
 

@@ -67,7 +67,7 @@ jobs:
         env:
           ENV: ${{ github.event.inputs.environment || 'QA' }}
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.APP_USERNAME }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
           BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
           GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
@@ -99,3 +99,5 @@ jobs:
           name: reporting-labs-report-${{ github.run_id }}
           path: reporting-labs/
           retention-days: 30
+
+          
