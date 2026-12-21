@@ -11,3 +11,49 @@ git push -u origin main
 git remote add origin https://github.com/Rkkrish12/PlaywrightFramework-POC.git
 git branch -M main
 git push -u origin main
+
+
+// About github installation and usage
+
+Command	                                        What it does
+git add .	                                      Prepares changes to move staging where has internally in git
+"git commit -m ""Updated login tests"""	        Saves staged changes in local Git history
+git push	                                      Uploads commits to GitHub
+
+1. git repo in the github.com: get the repository URL
+https://github.com/Rkkrish12/PlaywrightFramework-POC
+
+2. add the .gitignore file at the root of the project
+
+3. git init -> Turns your current folder into a local Git repository.
+
+Git creates a hidden .git folder to store version history. Nothing is uploaded yet.
+
+4. add the remote URL which connect your local git repository to Github repository
+git remote add origin https://github.com/Rkkrish12/PlaywrightFramework-POC
+
+5L. git add . ->  prepares the new, modified, and deleted files inside your current folder and its subfolders for the next commit.
+  need to push single file or specific file  from multiple file changes -> git add tests/api/Booker-api/
+ By mistake if you give git add . we can restore -> git restore --staged .
+
+
+This preparation is called staging.
+
+6.git status
+
+7. git commit -m "adding playwright code"
+
+8. git push origin main -> move to Git local repository to gitHub repository
+ Auth process
+username: email/username 
+
+
+
+Generate the git access token
+
+go to GitHub repository https://github.com -> user account -> settings -> Developer settings -> 
+
+Personal access tokens -> Tokens (classic) -> give name, never expiration and select all the scopes
+
+
+

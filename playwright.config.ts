@@ -32,7 +32,19 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [
+  reporter: process.env.CI // By default process.env.CI value is true in github actions/ Jenkins/ gitlabs
+  ? [
+     ['list'],
+     ['html', {
+       outputFolder : "reports/html-report",
+       open : "never",
+     }],
+     ['allure-playwright',{
+      outputFolder : "allure-results",
+      suiteTitle : true
+     }],
+     ['reporting-labs', reportingLabs],
+  ] : [
      ['list'],
      ['html', {
        outputFolder : "reports/html-report",
@@ -54,7 +66,10 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
-    headless : true,
+   // headless : true,
+    headless : !process.env.CI ? false : true, // headless : true |browser not visible |only for CI
+    screenshot : 'on',                         // headless: false | browser visible | in local
+    video : 'retain-on-failure'
   },
 
   /* Configure projects for major browsers */

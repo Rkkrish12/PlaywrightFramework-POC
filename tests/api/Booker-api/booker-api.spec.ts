@@ -1,5 +1,5 @@
 import { json } from "stream/consumers";
-import { test, expect } from "../../../src/fixtures/apifixtures";
+import { test, expect } from "../../../src/fixtures/booker-apifixtures";
 
 let auth_token : string;
 

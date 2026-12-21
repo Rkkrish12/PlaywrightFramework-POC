@@ -1,10 +1,10 @@
 import { APIRequestContext, APIResponse } from "@playwright/test";
 
 
-// Action	Purpose
-// return { id: ... }	Gives the ID to the caller
-// userId = response.id	Keeps it in memory during the run
-// fs.writeFileSync(...)	Saves it for a later run
+// Action	                 Purpose
+// return { id: ... }	     Gives the ID to the caller
+// userId = response.id	     Keeps it in memory during the run
+// fs.writeFileSync(...)	 Saves it for a later run
 
 export class APIClient{
 
@@ -34,12 +34,23 @@ export class APIClient{
 
 // 2.POST call
 
-async post(endpont: string, userData: object , auth_Token : Record<string, string>){
+async post(endpont: string, userData: object , auth_Token? : Record<string, string>){
 
    let response: APIResponse = await this.request.post(`${this.baseURL}${endpont}`,{
       headers: auth_Token,
       data : userData,
    });
+
+    const responseText = await response.text();
+
+    console.log('Request URL:', response.url());
+    console.log('Response status:', response.status());
+    console.log('Response body:', responseText);
+     if (!response.ok()) {
+    throw new Error(
+      `POST failed: ${response.status()} - ${responseText}`
+    );
+  }
    let responseBody = await response.json();
    let userId = responseBody.id;
     console.log(await response.json());
