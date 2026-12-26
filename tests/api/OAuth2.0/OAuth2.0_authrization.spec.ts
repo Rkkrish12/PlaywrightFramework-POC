@@ -21,7 +21,7 @@ let OAUTH_TOKEN = {
     grantType : process.env.GRANT_TYPE,
     clientId : process.env.CLIENT_ID,
     clientSecret : process.env.CLIENT_SECRET,
-    scope: process.env.scope
+    scope: process.env.SCOPE
 }
 
 let accessToken : string;
