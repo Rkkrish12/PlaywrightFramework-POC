@@ -71,7 +71,7 @@ jobs:
           PASSWORD: ${{ secrets.PASSWORD }}
           BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
           GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
-          API_TOKEN: ${{ secrets.API_TOKEN }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
           OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE }}

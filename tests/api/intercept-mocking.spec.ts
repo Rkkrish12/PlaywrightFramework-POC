@@ -37,7 +37,7 @@ test('intercept with mocking register data in JSON form', async({page}) => {
 
 
      await page.goto('https://deeparam.com/opencart/index.php?route=account/register');
-     await page.pause();
+    // await page.pause();
 })
 
 

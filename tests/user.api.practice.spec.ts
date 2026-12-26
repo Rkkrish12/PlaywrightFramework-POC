@@ -13,14 +13,15 @@ const Token = "gorest_Yv75XMdokheO6iwl3sS9xxiwTWyXtqphjyOx4q5HCQp0bMqz0";
 
 let AUTH_TOKEN = {
 
-    "Authorization" : "Bearer gorest_Yv75XMdokheO6iwl3sS9xxiwTWyXtqphjyOx4q5HCQp0bMqz0"
+    Authorization : `Bearer ${process.env.AUTH_TOKEN}`
+
 }
 
 let userId : number;
 
 test('Get the user data', async({request}) => {
 
-      let response : APIResponse = await request.get('https://gorest.co.in/public/v2/users/8730897', {
+      let response : APIResponse = await request.get('https://gorest.co.in/public/v2/users', {
 
          headers : AUTH_TOKEN
 
@@ -42,10 +43,10 @@ test('Get the user data', async({request}) => {
 test('POST the user data', async({request}) => {
 
           let userData = {      
-            "name" : "Deepa Automation API LAB ",
-            "status" : "active",
-            "gender" : "Female",
-            "email" : "deepa123@automation.com"
+           name:  'Automation LABB123',
+           status: 'active',
+           gender: 'female',
+           email: `deepa.${Date.now()}@automation.com`
           }
          let response : APIResponse = await request.post('https://gorest.co.in/public/v2/users/', {
            
@@ -65,13 +66,11 @@ test('POST the user data', async({request}) => {
 test('PUT call update the user data', async({request}) => {
      
         let userData = {      
-            "name" : "Deepa Automation LAB ",
-            "status" : "inactive",
-            "gender" : "Female",
-            "email" : "deepa123@automation.com"
+            "name" : `Automation LABB12345${Date.now()}`,
+           
           }
    
-    let response : APIResponse = await request.put('https://gorest.co.in/public/v2/users/8730897', {
+    let response : APIResponse = await request.put('https://gorest.co.in/public/v2/users/8743685', {
           headers : AUTH_TOKEN,
           data : userData  
 
@@ -87,13 +86,50 @@ test('PUT call update the user data', async({request}) => {
 
 test('DELETE the user data', async({request}) => {
 
-      let response : APIResponse = await request.delete('https://gorest.co.in/public/v2/users/8730279', {
-             headers : AUTH_TOKEN
+       
+      const baseURL = process.env.GOREST_API_BASE_URL!;
 
-      });
+         const headers = {
+        Authorization: `Bearer ${process.env.AUTH_TOKEN}`
+    };
+      
+          let userData = {      
+           name:  'Automation LABB123',
+           status: 'active',
+           gender: 'female',
+           email: `deepa.${Date.now()}@automation.com`
+          }
+         let response : APIResponse = await request.post('https://gorest.co.in/public/v2/users/', {
+           
+               headers : AUTH_TOKEN,
+               data : userData,
+         });
+         let jsonBody = await response.json();
+         const userId =  jsonBody.id;
+         console.log('User Id :', userId);
+         console.log(jsonBody);
+         console.log(response.status());
+         console.log(response.statusText());
 
-      console.log(response.status());
-      expect(response.status()).toBe(204);
+         expect(response.status()).toBe(201);
+
+      // get the user
+    
+       const getResponse = await request.get(
+        `${baseURL}/public/v2/users/${userId}`,
+        { headers }
+    );
+      const jsonRes = await getResponse.json();
+      console.log('GET Response : ', jsonRes);
+      expect(getResponse.status()).toBe(200);
+
+      let deleteResponse : APIResponse = await request.delete(`https://gorest.co.in/public/v2/users/${userId}`, 
+           { headers }
+
+      );
+
+      console.log(deleteResponse.status());
+      expect(deleteResponse.status()).toBe(204);
 
 });
 

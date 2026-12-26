@@ -17,7 +17,7 @@ test('verify the search result count test ', async ({homeP, searchresultP, page}
      let productsCount = await searchresultP.getSearchResultProductsCount();
      console.log('Search Product Count : ', productsCount);
      expect(productsCount).toBe(2);
-     await page.pause();
+     //await page.pause();
    
 
 })
