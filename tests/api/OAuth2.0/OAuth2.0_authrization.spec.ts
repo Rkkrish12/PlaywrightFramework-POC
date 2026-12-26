@@ -16,6 +16,7 @@ import { test, expect } from "@playwright/test"
 
 
 let OAUTH_TOKEN = {
+    baseURL : process.env.DUEN_API_BASE_URL,
     tokenURL : process.env.TOKEN_DUEN_URL,
     grantType : process.env.GRANT_TYPE,
     clientId : process.env.CLIENT_ID,
@@ -27,12 +28,12 @@ let accessToken : string;
 
 test.beforeEach('Generate the OAuth token using token API', async({request}) => {
 
-    let response =  await request.post(OAUTH_TOKEN.tokenURL, {
+    let response =  await request.post(OAUTH_TOKEN.tokenURL!, {
         form : {
-            grant_type : OAUTH_TOKEN.grantType,
-            client_id: OAUTH_TOKEN.clientId,
-            client_secret : OAUTH_TOKEN.clientSecret,
-            scope: OAUTH_TOKEN.scope
+            grant_type : OAUTH_TOKEN.grantType!,
+            client_id: OAUTH_TOKEN.clientId!,
+            client_secret : OAUTH_TOKEN.clientSecret!,
+            scope: OAUTH_TOKEN.scope!
         
         }
     });
@@ -53,7 +54,7 @@ test('GET the Album test', async({request })=> {
     //let baseURL = 'https://api.spotify.com';
     //let endPoint = '/v1/albums/4aawyAB9vmqN3uQ7FjRGTy'; 
     const response = await request.get(
-        'https://demo.duendesoftware.com/api/test',
+        `${OAUTH_TOKEN.baseURL}/api/test`,
         {
             headers: {
                 Authorization: `Bearer ${accessToken}`,

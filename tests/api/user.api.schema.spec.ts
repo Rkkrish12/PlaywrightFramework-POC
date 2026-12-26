@@ -90,7 +90,7 @@ test('Get a User - schema test ', async({apiClient}) => {
 
         //  - 'src/schema/userSchema.json' tells Node.js which file to read.
         // - 'utf-8' tells Node.js how to decode the file into a string.
-           let validateSchema = ajv.compile(JSON.parse(fs.readFileSync('../../src/schema/userSchema.json', 'utf-8')));
+           let validateSchema = ajv.compile(JSON.parse(fs.readFileSync('src/schema/userSchema.json', 'utf-8')));
            let isSchemaValid = validateSchema(getResponseData);
            if(!isSchemaValid){
               console.log('Schema Errors : ', validateSchema.errors);
