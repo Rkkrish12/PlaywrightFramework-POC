@@ -123,17 +123,22 @@ jobs:
           echo "========================================="
           echo "  Running SANITY @smoke on DEV"
           echo "========================================="
-          npx playwright test --project=chromium --grep @smoke
+          npx playwright test --project=chromium --grep @sanity
         env:
           ENV: dev
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.USERNAME }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          API_TOKEN: ${{ secrets.API_TOKEN }}
-          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
-          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+          BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
+          DUEN_API_BASE_URL: ${{ secrets.DUEN_API_BASE_URL }}
+          TOKEN_DUEN_URL: ${{ secrets.TOKEN_DUEN_URL }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          SCOPE: ${{ secrets.SCOPE }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
+
 
       - name: Generate Allure Report
         if: always()
@@ -230,13 +235,17 @@ jobs:
         env:
           ENV: qa
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.USERNAME }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          API_TOKEN: ${{ secrets.API_TOKEN }}
-          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
-          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+          BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
+          DUEN_API_BASE_URL: ${{ secrets.DUEN_API_BASE_URL }}
+          TOKEN_DUEN_URL: ${{ secrets.TOKEN_DUEN_URL }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          SCOPE: ${{ secrets.SCOPE }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
 
       - name: Generate Allure Report
         if: always()
@@ -329,17 +338,21 @@ jobs:
           echo "========================================="
           echo "  Running SANITY @smoke on STAGE"
           echo "========================================="
-          npx playwright test --project=chromium --grep @smoke
+          npx playwright test --project=chromium --grep @sanity
         env:
           ENV: stage
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.USERNAME }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          API_TOKEN: ${{ secrets.API_TOKEN }}
-          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
-          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+          BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
+          DUEN_API_BASE_URL: ${{ secrets.DUEN_API_BASE_URL }}
+          TOKEN_DUEN_URL: ${{ secrets.TOKEN_DUEN_URL }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          SCOPE: ${{ secrets.SCOPE }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
 
       - name: Generate Allure Report
         if: always()
@@ -437,13 +450,17 @@ jobs:
         env:
           ENV: prod
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.USERNAME }}
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
           PASSWORD: ${{ secrets.PASSWORD }}
-          API_BASE_URL: ${{ secrets.API_BASE_URL }}
-          API_TOKEN: ${{ secrets.API_TOKEN }}
-          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
-          OAUTH_CLIENT_SECRET: ${{ secrets.OAUTH_CLIENT_SECRET }}
+          BOOKER_API_BASE_URL: ${{ secrets.BOOKER_API_BASE_URL }}
+          GOREST_API_BASE_URL: ${{ secrets.GOREST_API_BASE_URL }}
+          DUEN_API_BASE_URL: ${{ secrets.DUEN_API_BASE_URL }}
+          TOKEN_DUEN_URL: ${{ secrets.TOKEN_DUEN_URL }}
           GRANT_TYPE: ${{ secrets.GRANT_TYPE }}
+          CLIENT_ID: ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          SCOPE: ${{ secrets.SCOPE }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN }}
 
       - name: Generate Allure Report
         if: always()
