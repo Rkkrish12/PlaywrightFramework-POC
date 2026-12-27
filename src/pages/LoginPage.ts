@@ -67,10 +67,26 @@ export class LoginPage extends BasePage{
 
     async goToLoginPage() : Promise<void >{
 
-        await this.page.goto("opencart/index.php?route=account/login" , {
+        const response = await this.page.goto("opencart/index.php?route=account/login" , {
             waitUntil : "load",
             timeout: 45000
         });
+
+           console.log('Login page status:', response?.status());
+            if (response?.status() === 429) {
+        throw new Error(
+            'HTTP 429 - Application rate limit exceeded'
+        );
+    }
+     if (!response?.ok()) {
+        throw new Error(
+            `Login page failed: ${response?.status()}`
+        );
+    }
+     await this.emailId.waitFor({
+        state: 'visible',
+        timeout: 10000
+    });
 
     }
 
