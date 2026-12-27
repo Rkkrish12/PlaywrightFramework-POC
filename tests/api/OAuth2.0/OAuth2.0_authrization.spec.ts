@@ -49,7 +49,7 @@ test.beforeEach('Generate the OAuth token using token API', async({request}) => 
 
 
 
-test('GET the Album test', async({request })=> {
+test('@regression GET the Album test', async({request })=> {
 
     //let baseURL = 'https://api.spotify.com';
     //let endPoint = '/v1/albums/4aawyAB9vmqN3uQ7FjRGTy'; 

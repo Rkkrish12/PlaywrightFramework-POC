@@ -4,7 +4,7 @@
 import { test, expect } from '@playwright/test';
 
 
-test('interecpt and log the network requests', async({page}) => {
+test('@regression interecpt and log the network requests', async({page}) => {
 
     await page.route('**/*', async(route) => { // **/* capture all the network requests and store them into route
         console.log(route.request().method(), route.request().url());

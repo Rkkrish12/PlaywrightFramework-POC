@@ -40,7 +40,7 @@ async function createUser(apiClient: any){
 
 // 1. create a user -> get the user
 
-test('POST call - Create the user ', async({apiClient}) => {
+test('@regression POST call - Create the user ', async({apiClient}) => {
  
     // create user -> get the user -> verify
 
@@ -58,7 +58,7 @@ test('POST call - Create the user ', async({apiClient}) => {
 // 2. Update the user
 // Create user-> Get user -> Update user -> Get user
 
-test('Update - update the user' , async({apiClient}) => {
+test('@regression Update - update the user' , async({apiClient}) => {
 
    // Create user
     let response  = await createUser(apiClient);
@@ -93,7 +93,7 @@ test('Update - update the user' , async({apiClient}) => {
 // DELETE the user
 // Create user -> GET user -> Delete user
 
-test('DELETE call - Delete the user ', async({apiClient}) => {
+test('regression DELETE call - Delete the user ', async({apiClient}) => {
  
     // create user -> get the user -> verify
 

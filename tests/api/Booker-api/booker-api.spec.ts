@@ -24,7 +24,7 @@ test.beforeEach('Generate the Booker api token ', async({request}) => {
      expect(response.status()).toBe(200);
 })
 
-test('GET the Booker details test', async({apiClient}) => {
+test('@sanity GET the Booker details test', async({apiClient}) => {
 
      let response = await apiClient.get('/booking');
      let jsonBody = await response.body;
@@ -34,10 +34,10 @@ test('GET the Booker details test', async({apiClient}) => {
 })
 
 
-test('POST the Booker details test', async({apiClient}) => {
+test('@sanity POST the Booker details test', async({apiClient}) => {
   const bookingData = {
     firstname: 'Deepa',
-    lastname: 'Sakthivel',
+    lastname: `Sakthivel.${Date.now()}`,
     totalprice: 1000,
     depositpaid: false,
     bookingdates: {
@@ -62,10 +62,46 @@ test('POST the Booker details test', async({apiClient}) => {
 })
 
 
-test('PUT - update the Booker data ', async({apiClient}) => {  
-  const updateBookerData = {  
-    "firstname": "Jim",
-    "lastname": "Jones",
+test('@sanity PUT - update the Booker data ', async({apiClient}) => {
+   // create date 
+
+    const bookingData = {
+    firstname: 'Deepa',
+    lastname: `Sakthivel.${Date.now()}`,
+    totalprice: 1000,
+    depositpaid: false,
+    bookingdates: {
+      checkin: '2021-05-17',
+      checkout: '2024-12-26'
+    }
+  };
+
+  const headers1 = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json'
+    
+  };
+
+     let response = await apiClient.post('/booking', bookingData,headers1);
+
+    let jsonResponseBody = await response.body;
+    console.log('Body : ', jsonResponseBody);
+     expect(response.status).toBe(200);
+     const bookingid = jsonResponseBody.bookingid;
+
+     // get the user data
+
+     let getResponse = await apiClient.get(`/booking/${bookingid}`);
+     console.log("GET Response : await getResponse.body");
+     let getResponseBody = await getResponse.body;
+     console.log('Body : ', getResponseBody);
+     expect(getResponse.status).toBe(200);
+
+     // update the user
+
+    const updateBookerData = {  
+    "firstname": "Deepa",
+    "lastname": `Sakthivel.${Date.now()}`,
     "totalprice": 500,
     "depositpaid": false,
     "bookingdates": {
@@ -73,15 +109,15 @@ test('PUT - update the Booker data ', async({apiClient}) => {
         "checkout": "2017-02-20"
     },
 
-    "additionalneeds": "Breakfast"
+   "additionalneeds": "Breakfast"
 }
 const headers = {
      'content-type' : 'application/json',
      'Accept' : 'application/json',
      'Cookie' : `token=${auth_token}` 
 }
-     let updatedResponse = await apiClient.put(`/booking/2`, updateBookerData, headers );
-     console.log('Updated Response: ', updatedResponse);
+     let updatedResponse = await apiClient.put(`/booking/${bookingid}`, updateBookerData, headers );
+     console.log('Updated Response: ', await updatedResponse.body);
      let jsonBody = await updatedResponse.body;
      console.log('JSON Body : ', jsonBody);
      let updatedPrice = jsonBody.totalprice;
@@ -91,14 +127,50 @@ const headers = {
 })
 
 
-test('DELETE - delete the Booker data' , async({apiClient}) => {
+test('@sanity DELETE - delete the Booker data' , async({apiClient}) => {
 
+      // create date 
+
+    const bookingData = {
+    firstname: 'Deepa',
+    lastname: `Sakthivel.${Date.now()}`,
+    totalprice: 1000,
+    depositpaid: false,
+    bookingdates: {
+      checkin: '2021-05-17',
+      checkout: '2024-12-26'
+    }
+  };
+
+  const headers1 = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json'
+    
+  };
+
+     let response = await apiClient.post('/booking', bookingData,headers1);
+
+    let jsonResponseBody = await response.body;
+    console.log('Body : ', jsonResponseBody);
+     expect(response.status).toBe(200);
+     const bookingid = jsonResponseBody.bookingid;
+
+     // get the user data
+
+     let getResponse = await apiClient.get(`/booking/${bookingid}`);
+     console.log("GET Response : await getResponse.body");
+     let getResponseBody = await getResponse.body;
+     console.log('Body : ', getResponseBody);
+     expect(getResponse.status).toBe(200);
+
+
+     // delete the booking
      const headers = {
           'content-type' : 'application/json',
           'Cookie': `token=${auth_token}`
      }
 
-     let deletedResponse = await apiClient.delete('/booking/2', headers);
+     let deletedResponse = await apiClient.delete(`/booking/${bookingid}`, headers);
      expect(deletedResponse.status).toBe(201);
 
 })

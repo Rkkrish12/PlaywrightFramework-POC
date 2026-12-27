@@ -19,7 +19,7 @@ let AUTH_TOKEN = {
 
 let userId : number;
 
-test('Get the user data', async({request}) => {
+test('@regression Get the user data', async({request}) => {
 
       let response : APIResponse = await request.get('https://gorest.co.in/public/v2/users', {
 
@@ -40,7 +40,7 @@ test('Get the user data', async({request}) => {
 
 
 
-test('POST the user data', async({request}) => {
+test('@regression POST the user data', async({request}) => {
 
           let userData = {      
            name:  'Automation LABB123',
@@ -63,7 +63,7 @@ test('POST the user data', async({request}) => {
 
 
 
-test('PUT call update the user data', async({request}) => {
+test('@regression PUT call update the user data', async({request}) => {
      
         let userData = {      
             "name" : `Automation LABB12345${Date.now()}`,
@@ -84,7 +84,7 @@ test('PUT call update the user data', async({request}) => {
 });
 
 
-test('DELETE the user data', async({request}) => {
+test('@sanity DELETE the user data', async({request}) => {
 
        
       const baseURL = process.env.GOREST_API_BASE_URL!;

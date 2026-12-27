@@ -18,7 +18,7 @@ test.beforeEach(async({loginP}) => {
 
 })
 
-test('login page title test', async({loginP}) => { // Since we already destructured in beforeEach method, 
+test('@smoke login page title test', async({loginP}) => { // Since we already destructured in beforeEach method, 
 // no need to destructure the page in every test method
 
     meta({priority: "P1", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F62",story: "login page"});
@@ -33,13 +33,13 @@ test('login page title test', async({loginP}) => { // Since we already destructu
 
 
 
-test('check forgottonPasswordlink visible test ', async({loginP})=>{
+test('@sanity check forgottonPasswordlink visible test ', async({loginP})=>{
     let isForgottonPasswoedVisible = await loginP.checkForgottonPasswordLink();
     expect(isForgottonPasswoedVisible).toBeTruthy();
 })
 
 
-test('do Login test', async({loginP, homeP}) => {
+test('@smoke do Login test', async({loginP, homeP}) => {
 
   // allure decorate which is completely optional, it depends on project what really required
     await allure.suite('Login Tests');
@@ -60,7 +60,7 @@ test('do Login test', async({loginP, homeP}) => {
 
 let csvData = CSVHelper.readCSV('src/testdata/logindata.csv');
 for(let row of csvData){
-test(`login to app with CSV file invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`@sanity login to app with CSV file invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P1", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F62",story: "CSV login page"});
    await testData(csvData, "Invalid credentials");
@@ -79,7 +79,7 @@ test(`login to app with CSV file invalid credentials - ${row.username}, ${row.pa
 
 let excelData = ExcelHelper.readExcel('src/testdata/logindata.xlsx', 'logindata');
 for(let row of excelData){
-test(`login to app with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`@sanity login to app with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P1", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F62",story: "Excel login page"});
    await testData(csvData, "Invalid credentials with ExcelData");
@@ -98,7 +98,7 @@ test(`login to app with invalid credentials - ${row.username}, ${row.password}` 
 // 3. read data from json file
 let jsonData = JsonHelper.readJson('src/testdata/logindata.json');
 for(let row of jsonData){
-test(`login with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`@sanity login with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P0", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F63",story: "JSON login page"});
    await testData(csvData, "Invalid credentials with JSON");
@@ -111,33 +111,35 @@ test(`login with invalid credentials - ${row.username}, ${row.password}` , async
 }
 
 
-test('verify the logo test', async({baseP}) => {
+// common verification 
+
+test('@smoke verify the logo test', async({baseP}) => {
     let isLogoVisible = await baseP.islogoVisible();
     expect(isLogoVisible).toBeTruthy();
 });
 
 
-test('verify the SearchBox test', async({baseP}) => {
+test('@smoke verify the SearchBox test', async({baseP}) => {
     let isSearchBoxVisible = await baseP.isSearchBoxVisible();
     expect(isSearchBoxVisible).toBeTruthy();
 });
 
-test('verify the SearchIcon test', async({baseP}) => {
+test('@smoke verify the SearchIcon test', async({baseP}) => {
     let isSearchIconVisible = await baseP.isSearchIconVisible();
     expect(isSearchIconVisible).toBeTruthy();
 });
 
-test('verify the Currency test', async({baseP}) => {
+test('@smoke verify the Currency test', async({baseP}) => {
     let isCurrencyVisible = await baseP.isCurrencyVisible();
     expect(isCurrencyVisible).toBeTruthy();
 });
 
-test('verify the cart test', async({baseP}) => {
+test('@smoke verify the cart test', async({baseP}) => {
     let isCartoVisible = await baseP.isCartVisible();
     expect(isCartoVisible).toBeTruthy();
 });
 
-test('verify the footer test', async({baseP}) => {
+test('@smoke verify the footer test', async({baseP}) => {
     let footCount = await baseP.footerCount();
     expect(footCount).toBe(15);
 });

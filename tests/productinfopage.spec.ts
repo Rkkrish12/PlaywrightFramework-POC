@@ -12,7 +12,7 @@ test.beforeEach(async({loginP,page}) => {
 
 let productData = CSVHelper.readCSV('src/testdata/productdata.csv');
 for(let row of productData){ 
-test(`Verify Product Header test ${row.searchKey} - ${row.selectProduct}`, async({homeP, searchresultP, productinfoP}) =>{
+test(`@sanity Verify Product Header test ${row.searchKey} - ${row.selectProduct}`, async({homeP, searchresultP, productinfoP}) =>{
 
     await homeP.doSearch(row.searchKey);
     await searchresultP.doClickOnProductLink(row.selectProduct);
@@ -25,7 +25,7 @@ test(`Verify Product Header test ${row.searchKey} - ${row.selectProduct}`, async
 
 let proddata = CSVHelper.readCSV('src/testdata/productdata.csv');
 for(let row of proddata){
-test(`verify Product Count test - ${row.searchKey} , ${row.selectProduct}` , async({homeP, searchresultP, productinfoP}) => {
+test(`@regression verify Product Count test - ${row.searchKey} , ${row.selectProduct}` , async({homeP, searchresultP, productinfoP}) => {
 
     await homeP.doSearch(row.searchKey);
     await searchresultP.doClickOnProductLink(row.selectProduct);
@@ -35,7 +35,7 @@ test(`verify Product Count test - ${row.searchKey} , ${row.selectProduct}` , asy
 })
 }
 
-test('Verify the Product Info test', async({homeP,searchresultP,productinfoP}) =>{
+test('@regression Verify the Product Info test', async({homeP,searchresultP,productinfoP}) =>{
 
   await homeP.doSearch('macbook');
   await searchresultP.doClickOnProductLink('Macbook Pro');
@@ -52,32 +52,35 @@ test('Verify the Product Info test', async({homeP,searchresultP,productinfoP}) =
 
 
 
-test('verify the logo test', async({baseP}) => {
+// common verification 
+
+test('@smoke verify the logo test', async({baseP}) => {
     let isLogoVisible = await baseP.islogoVisible();
     expect(isLogoVisible).toBeTruthy();
 });
 
-test('verify the SearchBox test', async({baseP}) => {
+
+test('@smoke verify the SearchBox test', async({baseP}) => {
     let isSearchBoxVisible = await baseP.isSearchBoxVisible();
     expect(isSearchBoxVisible).toBeTruthy();
 });
 
-test('verify the SearchIcon test', async({baseP}) => {
+test('@smoke verify the SearchIcon test', async({baseP}) => {
     let isSearchIconVisible = await baseP.isSearchIconVisible();
     expect(isSearchIconVisible).toBeTruthy();
 });
 
-test('verify the Currency test', async({baseP}) => {
+test('@smoke verify the Currency test', async({baseP}) => {
     let isCurrencyVisible = await baseP.isCurrencyVisible();
     expect(isCurrencyVisible).toBeTruthy();
 });
 
-test('verify the cart test', async({baseP}) => {
+test('@smoke verify the cart test', async({baseP}) => {
     let isCartoVisible = await baseP.isCartVisible();
     expect(isCartoVisible).toBeTruthy();
 });
 
-test('verify the footer test', async({baseP}) => {
+test('@smoke verify the footer test', async({baseP}) => {
     let footCount = await baseP.footerCount();
     expect(footCount).toBe(15);
 });

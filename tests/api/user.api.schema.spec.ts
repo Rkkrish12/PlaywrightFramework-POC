@@ -60,7 +60,7 @@ let userArraySchema = {
   "items": userSchema 
 }
 
-test('Get a User - schema test ', async({apiClient}) => {
+test('@sanity Get a User - schema test ', async({apiClient}) => {
 
        const userData = {
           name:  'Aarush2025 Automation API LAB',
@@ -103,7 +103,7 @@ test('Get a User - schema test ', async({apiClient}) => {
 
 // GET all users
 
-test('Get all User - schema test ', async({apiClient}) => {
+test('@sanity Get all User - schema test ', async({apiClient}) => {
 
        const userData = {
           name:  'Aarush2025 Automation API LAB',

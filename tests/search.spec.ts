@@ -11,7 +11,7 @@ test.beforeEach( async({loginP}) =>{
 
 
 
-test('verify the search result count test ', async ({homeP, searchresultP, page}) => {
+test('@sanity verify the search result count test ', async ({homeP, searchresultP, page}) => {
 
      await homeP.doSearch('samsung');
      let productsCount = await searchresultP.getSearchResultProductsCount();

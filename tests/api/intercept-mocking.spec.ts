@@ -17,7 +17,7 @@ import { test, expect } from '@playwright/test';
 
 // You can also use the same full URL in both places if you want to match only that specific domain and
 
-test('intercept with mocking register data in JSON form', async({page}) => {
+test('@sanity intercept with mocking register data in JSON form', async({page}) => {
 
      let registerData = [
         {'FirstName' : 'Deepa'},
