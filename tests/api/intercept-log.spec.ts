@@ -14,7 +14,7 @@ test('@regression interecpt and log the network requests', async({page}) => {
     })
 
     await page.goto('https://naveenautomationlabs.com/opencart/index.php?route=account/register', {
-        waitUntil : "load",
+        waitUntil : "domcontentloaded",
         timeout: 45000
     });
     console.log("Title f the page : ", await page.title());

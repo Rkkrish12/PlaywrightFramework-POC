@@ -1,15 +1,29 @@
-import {test, expect} from '../src/fixtures/pageFixtures';
+import {test, expect} from '../src/fixtures/authfixtures';
 
 
 
-test.beforeEach(async({loginP,page}) => {
+// test.beforeEach(async({loginP,page}) => {
   
-    await loginP.goToLoginPage();
-    await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
-    await page.waitForTimeout(2000);
+//     await loginP.goToLoginPage();
+//     await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
+//     await page.waitForTimeout(2000);
   
 
-})
+// })
+
+
+test.beforeEach(async ({ page }) => {
+
+    await page.goto(
+        'opencart/index.php?route=account/account',
+        {
+            waitUntil: 'domcontentloaded'
+        }
+    );
+
+    await expect(page).toHaveTitle('My Account');
+
+});
 
 
 test('@smoke HomePage title test', async({homeP}) => {

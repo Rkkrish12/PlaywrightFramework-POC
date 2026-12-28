@@ -1,13 +1,31 @@
-import {test, expect} from '../src/fixtures/pageFixtures';
+import {test, expect} from '../src/fixtures/authfixtures';
 
 
-test.beforeEach(async({loginP, homeP})=>{
-    await loginP.goToLoginPage();
-    await loginP.doLogin(process.env.APP_USERNAME!,process.env.PASSWORD!);
-    await homeP.doSearch('macbook'); 
+// test.beforeEach(async({loginP, homeP})=>{
+//     await loginP.goToLoginPage();
+//     await loginP.doLogin(process.env.APP_USERNAME!,process.env.PASSWORD!);
+//     await homeP.doSearch('macbook'); 
 
-})
+// })
 
+test.beforeEach(async ({ page, homeP }) => {
+
+    await page.goto(
+        'opencart/index.php?route=account/account',
+        {
+            waitUntil: 'domcontentloaded'
+        }
+    );
+
+    await expect(page).toHaveTitle('My Account');
+
+    // Search for macbook
+    await homeP.doSearch('macbook');
+
+    // Verify navigation to search results
+    await expect(page).toHaveURL(/route=product\/search/);
+
+});
 
 test('@sanity verify the header after landing on product page test', async({homeP, searchresultP}) => {
 

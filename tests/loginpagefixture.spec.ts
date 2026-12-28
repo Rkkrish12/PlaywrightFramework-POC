@@ -39,7 +39,7 @@ test('@sanity check forgottonPasswordlink visible test ', async({loginP})=>{
 })
 
 
-test('@smoke do Login test', async({loginP, homeP}) => {
+test('@smoke do Login test', async({loginP, page}) => {
 
   // allure decorate which is completely optional, it depends on project what really required
     await allure.suite('Login Tests');
@@ -50,8 +50,8 @@ test('@smoke do Login test', async({loginP, homeP}) => {
 
     await allure.step('verify the valid credentials', async() => {
 
-       await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
-  //  expect(await homeP.getHomePageTitle()).toBe('My Account');
+    await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
+    await expect(page).toHaveTitle('My Account');
     })
 })
 

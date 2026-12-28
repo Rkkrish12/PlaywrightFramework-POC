@@ -1,13 +1,26 @@
 
-import { test, expect} from '../src/fixtures/pageFixtures';
+import { test, expect} from '../src/fixtures/authfixtures';
 
 
 
-test.beforeEach( async({loginP}) =>{
+// test.beforeEach( async({loginP}) =>{
 
-    await loginP.goToLoginPage();
-    await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
-})
+//     await loginP.goToLoginPage();
+//     await loginP.doLogin(process.env.APP_USERNAME!, process.env.PASSWORD!);
+// })
+
+test.beforeEach(async ({  page }) => {
+
+    await page.goto(
+        'opencart/index.php?route=account/account',
+        {
+            waitUntil: 'domcontentloaded'
+        }
+    );
+
+    await expect(page).toHaveTitle('My Account');
+
+});
 
 
 

@@ -68,7 +68,7 @@ export class LoginPage extends BasePage{
     async goToLoginPage() : Promise<void >{
 
         const response = await this.page.goto("opencart/index.php?route=account/login" , {
-            waitUntil : "load",
+            waitUntil : "domcontentloaded",
             timeout: 45000
         });
 
