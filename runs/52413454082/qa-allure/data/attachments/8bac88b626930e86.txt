@@ -1,0 +1,11 @@
+SearchKey is : macbook
+Product MetaData:  Map(8) {
+  'ProductHeader' => 'MacBook Pro',
+  'ProductImageCount' => 4,
+  'Brand' => 'Apple',
+  'Product Code' => 'Product 18',
+  'Reward Points' => '800',
+  'Availability' => 'Out Of Stock',
+  'Product Price: ' => '$2,000.00',
+  'EX tax price: ' => '$2,000.00'
+}

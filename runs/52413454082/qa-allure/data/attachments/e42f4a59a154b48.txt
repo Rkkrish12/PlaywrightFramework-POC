@@ -1,0 +1,10 @@
+Request URL: https://gorest.co.in/public/v2/users
+Response status: 201
+Response body: {"id":8748191,"name":"Automation LABB123","email":"deepa.1798502718089@automation.com","gender":"female","status":"active"}
+{
+  id: 8748191,
+  name: 'Automation LABB123',
+  email: 'deepa.1798502718089@automation.com',
+  gender: 'female',
+  status: 'active'
+}

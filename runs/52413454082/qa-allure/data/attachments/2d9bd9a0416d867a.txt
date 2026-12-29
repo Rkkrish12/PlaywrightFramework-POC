@@ -1,0 +1,9 @@
+{
+  id: 8748193,
+  name: 'Automation LABB123',
+  email: 'deepa.1798502723626@automation.com',
+  gender: 'female',
+  status: 'active'
+}
+201
+Created

@@ -1,0 +1,74 @@
+[
+  {
+    id: 8748192,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502719797@automation.com',
+    gender: 'female',
+    status: 'inactive'
+  },
+  {
+    id: 8748191,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502718089@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748189,
+    name: 'Aarush2025 Automation API LAB',
+    email: 'deepa.1798502651110@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748188,
+    name: 'Aarush2025 Automation API LAB',
+    email: 'deepa.1798502649280@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748185,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502397539@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748183,
+    name: 'Aarush2025 Automation API LAB',
+    email: 'deepa.1798502381860@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748182,
+    name: 'Aarush2025 Automation API LAB',
+    email: 'deepa.1798502379049@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748180,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502375990@automation.com',
+    gender: 'female',
+    status: 'inactive'
+  },
+  {
+    id: 8748179,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502375373@automation.com',
+    gender: 'female',
+    status: 'active'
+  },
+  {
+    id: 8748171,
+    name: 'Automation LABB123',
+    email: 'deepa.1798502008354@automation.com',
+    gender: 'female',
+    status: 'active'
+  }
+]
+200
+OK

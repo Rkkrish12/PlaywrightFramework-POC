@@ -1,0 +1,4 @@
+Login page status: 200
+Username and Password is keshavpadole06@gmail.com abcd1234
+Login successful. Session saved.
+HomePage Headers : [ 'My Account', 'My Orders', 'My Affiliate Account', 'Newsletter' ]

@@ -1,0 +1,2 @@
+SearchKey is : samsung
+Product Count is : 7

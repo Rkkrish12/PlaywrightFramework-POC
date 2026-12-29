@@ -1,0 +1,18 @@
+User Id : 8748196
+{
+  id: 8748196,
+  name: 'Automation LABB123',
+  email: 'deepa.1798502797046@automation.com',
+  gender: 'female',
+  status: 'active'
+}
+201
+Created
+GET Response :  {
+  id: 8748196,
+  name: 'Automation LABB123',
+  email: 'deepa.1798502797046@automation.com',
+  gender: 'female',
+  status: 'active'
+}
+204
