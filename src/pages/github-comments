@@ -55,17 +55,66 @@ go to GitHub repository https://github.com -> user account -> settings -> Develo
 
 Personal access tokens -> Tokens (classic) -> give name, never expiration and select all the scopes
 
+============================================================
 
-// CI/ CD Pipeline ( .yml file )
+// CI/ CD Pipeline ( master.yml file )
 
 1. configuration -> dev (app code repo : java) + qa(automation test repo: PW, TS)
 
-2. Build Java code + unit tests
+2. Build Java code + unit tests (DEV Repo - Maven)
 3. Deploy to dev env + sanity test cases
 4. Deploy to qa env+ Regression test
 5. Deploy to stage env+ Sanity tests
 6. Deploy to prod env + smoke tests
 7. Pipeline summary
+
+======================================================================
+
+CI/CD Pipeline (e2e.yml intergrate the EMAIL, SLACK and GITHUB_PAGES for only to view all the Reports without downloading)
+
+1. configuration -> dev (app code repo : java) + qa(automation test repo: PW, TS)
+
+2. Build Java code + unit tests (DEV Repo - Maven)
+3. Deploy to dev env + sanity test cases
+4. Deploy to qa env+ Regression test
+5. Deploy to stage env+ Sanity tests
+6. Deploy to prod env + smoke tests
+7. Pipeline summary
+
+8. GITHUB_PAGES intergration
+
+-> goto github settings 
+-> pages 
+-> initially branch select none 
+-> once e2e workflow triggers and complete ->
+-> then automatically github will create the gh_pages workflow under the branch
+-> Now select the gh_pages and Save
+-> then the gh_pages workflow will trigger automatically
+
+
+9. EMAIL_NOTIFICATION intergration
+
+// This will be provided by Admin team or dev team
+// these 4 are important to integrate the Email EMAIL_NOTIFICATION
+
+-> EMAIL_USERNAME = 
+-> EMAIL_PASSWORD = 
+-> server_address: smtp.hostinger.com
+-> server_port: 465
+
+10. SLACK_NOTIFICATION intergration
+
+-> Go to https://api.slack.com/apps 
+-> Create the Account and workspace , channel for creating the New app -
+-> Create New app from scratch
+-> App name : CIBOT -> select workspace 
+-> Incoming webhooks -> Activate ON
+-> Add New webhook to workspace -> Select channel (ex: github_notification)
+-> copy webhook URL -> Add as SLACK_WEBHOOK_URL secret in github Actions
+
+
+
+
 
 
 

@@ -2,6 +2,17 @@ import { LoginPage } from '../pages/LoginPage';
 import type { BrowserContext } from '@playwright/test';
 import {test as baseTest, expect} from './pageFixtures';
 
+// - pageFixtures = Playwright fixtures + Page objects
+// - authFixtures = Playwright fixtures + Page objects + StorageState
+
+// Code	Purpose
+// browser.newContext()	     Creates an isolated browser session
+// context.newPage()	     Opens a new browser tab
+// new LoginPage(page)	     Reuses your existing page object
+// context.storageState()	 Captures authentication state
+// await use(state)	Supplies the saved state to the fixture
+// scope: 'worker'	Executes the authentication setup once per worker
+
 type AuthState = Awaited<
     ReturnType<BrowserContext['storageState']>
 >;
@@ -63,7 +74,7 @@ export const test = baseTest.extend<
         } finally {
             await context.close();
         }
-
+//{ scope: 'worker' } -> 	Executes the authentication setup once per worker
     }, { scope: 'worker', timeout: 60000 }]
 
 });

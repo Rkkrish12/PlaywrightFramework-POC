@@ -14,7 +14,7 @@ let userId : number;
 test.describe.serial('User API call', async() => {
 
 
-    test('@regression GET Call - get all user data', async({apiClient}) => {
+    test('GET Call - get all user data', async({apiClient}) => {
 
         let response = await apiClient.get('/public/v2/users', AUTH_TOKEN);
         console.log('Response :' , await response.body);
@@ -22,7 +22,7 @@ test.describe.serial('User API call', async() => {
     })
 
 
-    test('@regression POST Call - create the user data', async({apiClient}) => {
+    test('POST Call - create the user data', async({apiClient}) => {
 
      const userData = {
       name:  'Aarush2025 Automation API LAB',
@@ -46,7 +46,7 @@ test.describe.serial('User API call', async() => {
 
 
 
-    test('@regression PUT Call -  update the use data', async({apiClient}) => {
+    test('PUT Call -  update the use data', async({apiClient}) => {
 
         
      const userData = {
@@ -67,7 +67,7 @@ test.describe.serial('User API call', async() => {
 
 
 
-    test('@regression DELETE call - delete user data', async({apiClient}) => {
+    test('DELETE call - delete user data', async({apiClient}) => {
        
         let response = await apiClient.delete(`/public/v2/users/${userId}`, AUTH_TOKEN);
         expect(response.status).toBe(204);

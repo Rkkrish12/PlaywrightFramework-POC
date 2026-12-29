@@ -60,7 +60,7 @@ test('@smoke do Login test', async({loginP, page}) => {
 
 let csvData = CSVHelper.readCSV('src/testdata/logindata.csv');
 for(let row of csvData){
-test(`@sanity login to app with CSV file invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`regression login to app with CSV file invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P1", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F62",story: "CSV login page"});
    await testData(csvData, "Invalid credentials");
@@ -79,7 +79,7 @@ test(`@sanity login to app with CSV file invalid credentials - ${row.username}, 
 
 let excelData = ExcelHelper.readExcel('src/testdata/logindata.xlsx', 'logindata');
 for(let row of excelData){
-test(`@sanity login to app with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`login to app with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P1", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F62",story: "Excel login page"});
    await testData(csvData, "Invalid credentials with ExcelData");
@@ -98,7 +98,7 @@ test(`@sanity login to app with invalid credentials - ${row.username}, ${row.pas
 // 3. read data from json file
 let jsonData = JsonHelper.readJson('src/testdata/logindata.json');
 for(let row of jsonData){
-test(`@sanity login with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
+test(`login with invalid credentials - ${row.username}, ${row.password}` , async({loginP}) => {
 
    meta({priority: "P0", severity: "major", owner: "Deepa", epic: "F5423X", feature: "F63",story: "JSON login page"});
    await testData(csvData, "Invalid credentials with JSON");

@@ -74,27 +74,27 @@ test('@smoke verify the logo test', async({baseP}) => {
 });
 
 
-test('@smoke verify the SearchBox test', async({baseP}) => {
+test('verify the SearchBox test', async({baseP}) => {
     let isSearchBoxVisible = await baseP.isSearchBoxVisible();
     expect(isSearchBoxVisible).toBeTruthy();
 });
 
-test('@smoke verify the SearchIcon test', async({baseP}) => {
+test('verify the SearchIcon test', async({baseP}) => {
     let isSearchIconVisible = await baseP.isSearchIconVisible();
     expect(isSearchIconVisible).toBeTruthy();
 });
 
-test('@smoke verify the Currency test', async({baseP}) => {
+test('verify the Currency test', async({baseP}) => {
     let isCurrencyVisible = await baseP.isCurrencyVisible();
     expect(isCurrencyVisible).toBeTruthy();
 });
 
-test('@smoke verify the cart test', async({baseP}) => {
+test('verify the cart test', async({baseP}) => {
     let isCartoVisible = await baseP.isCartVisible();
     expect(isCartoVisible).toBeTruthy();
 });
 
-test('@smoke verify the footer test', async({baseP}) => {
+test('verify the footer test', async({baseP}) => {
     let footCount = await baseP.footerCount();
     expect(footCount).toBe(15);
 });

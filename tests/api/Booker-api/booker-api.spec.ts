@@ -62,7 +62,7 @@ test('@sanity POST the Booker details test', async({apiClient}) => {
 })
 
 
-test('@sanity PUT - update the Booker data ', async({apiClient}) => {
+test('PUT - update the Booker data ', async({apiClient}) => {
    // create date 
 
     const bookingData = {
