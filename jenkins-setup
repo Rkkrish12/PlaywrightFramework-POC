@@ -1,0 +1,80 @@
+-> 1. download jenkins war file https://www.jenkins.io/doc/book/installing/war-file/
+
+-> 2. https://www.jenkins.io/download/ -> download Generic Java package (.war)
+
+-> 3. open the terminal from jenkins directoey which you downloaded
+
+-> 4. run java -jar jenkins.war
+
+-> 5. once this completed you will see port 8080 where the jenkins server is running and one password
+
+-> 6. open the port http://localhost:8080/ -> give the password you copied from the server -> continue
+
+-> 7. click install plugin tools -> once done -> create Admin username, password, Email
+-> Required plugin tools
+
+-> 1. NODE JS
+-> 2. HTML Publish
+-> 3. Allure
+-> 4. Slack
+-> 5. Email extension
+-> 6. Credentials
+-> 7. Credentials Binding -> pre-installed
+-> 8. pipeline -> pre-installed
+-> 9. Git -> pre-installed
+-> 10. Junit -> pre-installed
+
+
+-> 8. Save and finish -> Ready to use Jenkins now
+-> 9. go to settings -> Plugins -> Available plugins
+-> 10. download one by one above all plugins
+-> 11. Then open tools from settings 
+-> 12. install JDK(first install in your local machine and setup env variabls use them in jenkins), 
+       Maven, NodeJS, Allure 
+-> 13.  go to Credentials from settings 
+-> 14. Add Credentials -> select usernameand password for all 4 environment(ex: id : dev_credentials) 
+-> 15. Add secrets text -> adding all environment secrets for individual env  
+
+ ====Slack Integration===================
+
+-> 16. settings -> System -> ctrl + F -> slack
+-> 17. Add workspace -> get the workspace name from slack (edit workspace : https:example.slack.com )      
+       example is your workspace
+-> 18. Add secrets -> for this go to api.slack.com -> create New App -> JenkinsCIBOT
+-> 19. After creatig App it will land the OAUTH and Permissions
+-> 20. OAUTH and Permissions -> add scope token        
+                                1. chat: write
+                                2. chat: write: public
+-> 21. then go to install App -> click -> Install to CI/CD_Pipeline_Slack_Integration
+-> 22. then you will get OAuth Tokens 
+-> 23. slect the added slack_token in the list
+-> 24. give slack channel that we are using -> do check the custom slack app bot user
+-> 25. do test connection -> should get success
+
+=========== Email Integration ===================
+
+-> 26. go to settings -> System
+-> 27. Search Extented Email-Notification
+-> 28. Give  SMTP server, SMTP port
+-> 29. click Advanced -> add credentials EMAIL_USERNAME, PASSWORD
+-> 30. use SSL   
+-> 31. Default ContentType -> HTML (text/html)
+-> 32. Give default recipients          
+-> 33. scroll down -> EMAIL Notification
+-> 34. SMPTP server: smtp.hostinger.com
+-> 35. Default user e-mail suffix: @naveenautomationlabs.com
+-> 36. Click Advanced -> give username:training@naveenautomationlabs.com, password
+-> 37. Use SSL
+-> 38. SMTP Port: 465
+-> 39. Test e-mail recipient: rkkrish11@gmail.com
+-> 40. goto Jenkins location -> System Admin e-mail address : training@naveenautomationlabs.com
+-> 41. do the test configuration
+
+
+
+
+
+
+
+
+
