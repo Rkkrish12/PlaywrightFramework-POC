@@ -107,7 +107,7 @@ pipeline {
                 dir('qa-tests') {
                     bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
-                        usernamePassword(credentialsId: 'dev-credentials',
+                        usernamePassword(credentialsId: 'dev_credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
                         string(credentialsId: 'DEV_AUTH_TOKEN', variable: 'AUTH_TOKEN'),
                         string(credentialsId: 'CLIENT_ID', variable: 'CLIENT_ID'),
@@ -185,7 +185,7 @@ pipeline {
                 dir('qa-tests') {
                     bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
-                        usernamePassword(credentialsId: 'qa-credentials',
+                        usernamePassword(credentialsId: 'qa_credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
                         string(credentialsId: 'QA_AUTH_TOKEN', variable: 'AUTH_TOKEN'),
                         string(credentialsId: 'CLIENT_ID', variable: 'CLIENT_ID'),
@@ -261,7 +261,7 @@ pipeline {
                 dir('qa-tests') {
                     bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
-                        usernamePassword(credentialsId: 'stage-credentials',
+                        usernamePassword(credentialsId: 'stage_credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
                         string(credentialsId: 'STAGE_AUTH_TOKEN', variable: 'AUTH_TOKEN'),
                         string(credentialsId: 'CLIENT_ID', variable: 'CLIENT_ID'),
@@ -345,7 +345,7 @@ pipeline {
                 dir('qa-tests') {
                     bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
-                        usernamePassword(credentialsId: 'prod-credentials',
+                        usernamePassword(credentialsId: 'prod_credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
                         string(credentialsId: 'PROD_AUTH_TOKEN', variable: 'AUTH_TOKEN'),
                         string(credentialsId: 'CLIENT_ID', variable: 'CLIENT_ID'),
