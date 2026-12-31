@@ -61,7 +61,7 @@ pipeline {
                 dir('dev-app') {
                     git url: 'https://github.com/jglick/simple-maven-project-with-tests.git',
                         branch: 'master'
-                    sh 'mvn clean install -Dmaven.test.failure.ignore=true'
+                    bat 'mvn clean install -Dmaven.test.failure.ignore=true'
                 }
             }
             post {
@@ -80,10 +80,9 @@ pipeline {
                 echo "  Installing Playwright Dependencies"
                 echo "========================================="
                 dir('qa-tests') {
-                    git url: 'https://github.com/Rkkrish12/PlaywrightFramework-POC.git',
-                        branch: 'main'
-                    sh 'npm ci'
-                    sh 'npx playwright install --with-deps chromium'
+                    checkout scm
+                    bat 'npm ci'
+                    bat 'npx playwright install chromium'
                 }
             }
         }
@@ -106,7 +105,7 @@ pipeline {
                 echo "  Running SANITY @smoke on DEV"
                 echo "========================================="
                 dir('qa-tests') {
-                    sh 'rm -rf allure-results reports reporting-labs'
+                    bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
                         usernamePassword(credentialsId: 'dev-credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
@@ -122,31 +121,25 @@ pipeline {
 
 
                     ]) {
-                        sh '''
-                            ENV=dev \
-                            BASE_URL=$BASE_URL \
-                            APP_USERNAME=$APP_USERNAME \
-                            PASSWORD=$PASSWORD \
-                            BOOKER_API_BASE_URL=$BOOKER_API_BASE_URL \
-                            GOREST_API_BASE_URL=$GOREST_API_BASE_URL \
-                            DUEN_API_BASE_URL=$DUEN_API_BASE_URL \
-                            AUTH_TOKEN=$AUTH_TOKEN \
-                            CLIENT_ID=$CLIENT_ID \
-                            CLIENT_SECRET=$CLIENT_SECRET \
-                            TOKEN_DUEN_URL=$TOKEN_DUEN_URL \
-                            SCOPE=$SCOPE \
-                            GRANT_TYPE=client_credentials \
-                            npx playwright test --project=chromium --grep @smoke
+                        bat '''
+                            @echo off
+                            set "ENV=dev"
+                            set "GRANT_TYPE=client_credentials"
+                            call npx playwright test --project=chromium --grep @smoke
                         '''
                     }
                 }
             }
             post {
                 always {
-                    sh 'mkdir -p reports-dev/html reports-dev/allure reports-dev/reportinglabs'
-                    sh 'cp -r qa-tests/reports/html-report/* reports-dev/html/ || true'
-                    sh 'allure generate qa-tests/allure-results --clean -o reports-dev/allure || true'
-                    sh 'cp -r qa-tests/reporting-labs/* reports-dev/reportinglabs/ || true'
+                    dir('reports-dev') { deleteDir() }
+                    bat '''
+                        @echo off
+                        mkdir reports-dev\\html reports-dev\\allure reports-dev\\reportinglabs
+                        if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-dev\\html" /E /I /Y
+                        if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-dev\\reportinglabs" /E /I /Y
+                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-dev\\allure
+                    '''
                     publishHTML(target: [
                         reportName: 'DEV Sanity - PW HTML Report',
                         reportDir: 'reports-dev/html',
@@ -190,7 +183,7 @@ pipeline {
                 echo "  Running REGRESSION (all tests) on QA"
                 echo "========================================="
                 dir('qa-tests') {
-                    sh 'rm -rf allure-results reports reporting-labs'
+                    bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
                         usernamePassword(credentialsId: 'qa-credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
@@ -204,31 +197,25 @@ pipeline {
                         string(credentialsId: 'QA_TOKEN_DUEN_URL', variable: 'TOKEN_DUEN_URL'),
                         string(credentialsId: 'SCOPE', variable: 'SCOPE')
                     ]) {
-                        sh '''
-                            ENV=qa \
-                            BASE_URL=$BASE_URL \
-                            APP_USERNAME=$APP_USERNAME \
-                            PASSWORD=$PASSWORD \
-                            BOOKER_API_BASE_URL=$BOOKER_API_BASE_URL \
-                            GOREST_API_BASE_URL=$GOREST_API_BASE_URL \
-                            DUEN_API_BASE_URL=$DUEN_API_BASE_URL \
-                            AUTH_TOKEN=$AUTH_TOKEN \
-                            CLIENT_ID=$CLIENT_ID \
-                            CLIENT_SECRET=$CLIENT_SECRET \
-                            TOKEN_DUEN_URL=$TOKEN_DUEN_URL \
-                            SCOPE=$SCOPE \
-                            GRANT_TYPE=client_credentials \
-                            npx playwright test --project=chromium --grep @regression
+                        bat '''
+                            @echo off
+                            set "ENV=qa"
+                            set "GRANT_TYPE=client_credentials"
+                            call npx playwright test --project=chromium --grep @regression
                         '''
                     }
                 }
             }
             post {
                 always {
-                    sh 'mkdir -p reports-qa/html reports-qa/allure reports-qa/reportinglabs'
-                    sh 'cp -r qa-tests/reports/html-report/* reports-qa/html/ || true'
-                    sh 'allure generate qa-tests/allure-results --clean -o reports-qa/allure || true'
-                    sh 'cp -r qa-tests/reporting-labs/* reports-qa/reportinglabs/ || true'
+                    dir('reports-qa') { deleteDir() }
+                    bat '''
+                        @echo off
+                        mkdir reports-qa\\html reports-qa\\allure reports-qa\\reportinglabs
+                        if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-qa\\html" /E /I /Y
+                        if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-qa\\reportinglabs" /E /I /Y
+                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-qa\\allure
+                    '''
                     publishHTML(target: [
                         reportName: 'QA Regression - PW HTML Report',
                         reportDir: 'reports-qa/html',
@@ -272,7 +259,7 @@ pipeline {
                 echo "  Running SANITY @smoke on STAGE"
                 echo "========================================="
                 dir('qa-tests') {
-                    sh 'rm -rf allure-results reports reporting-labs'
+                    bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
                         usernamePassword(credentialsId: 'stage-credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
@@ -286,31 +273,25 @@ pipeline {
                         string(credentialsId: 'STAGE_TOKEN_DUEN_URL', variable: 'TOKEN_DUEN_URL'),
                         string(credentialsId: 'SCOPE', variable: 'SCOPE')
                     ]) {
-                        sh '''
-                            ENV=stage \
-                            BASE_URL=$BASE_URL \
-                            APP_USERNAME=$APP_USERNAME \
-                            PASSWORD=$PASSWORD \
-                            BOOKER_API_BASE_URL=$BOOKER_API_BASE_URL \
-                            GOREST_API_BASE_URL=$GOREST_API_BASE_URL \
-                            DUEN_API_BASE_URL=$DUEN_API_BASE_URL \
-                            AUTH_TOKEN=$AUTH_TOKEN \
-                            CLIENT_ID=$CLIENT_ID \
-                            CLIENT_SECRET=$CLIENT_SECRET \
-                            TOKEN_DUEN_URL=$TOKEN_DUEN_URL \
-                            SCOPE=$SCOPE \
-                            GRANT_TYPE=client_credentials \
-                            npx playwright test --project=chromium --grep @smoke
+                        bat '''
+                            @echo off
+                            set "ENV=stage"
+                            set "GRANT_TYPE=client_credentials"
+                            call npx playwright test --project=chromium --grep @smoke
                         '''
                     }
                 }
             }
             post {
                 always {
-                    sh 'mkdir -p reports-stage/html reports-stage/allure reports-stage/reportinglabs'
-                    sh 'cp -r qa-tests/reports/html-report/* reports-stage/html/ || true'
-                    sh 'allure generate qa-tests/allure-results --clean -o reports-stage/allure || true'
-                    sh 'cp -r qa-tests/reporting-labs/* reports-stage/reportinglabs/ || true'
+                    dir('reports-stage') { deleteDir() }
+                    bat '''
+                        @echo off
+                        mkdir reports-stage\\html reports-stage\\allure reports-stage\\reportinglabs
+                        if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-stage\\html" /E /I /Y
+                        if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-stage\\reportinglabs" /E /I /Y
+                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-stage\\allure
+                    '''
                     publishHTML(target: [
                         reportName: 'STAGE Sanity - PW HTML Report',
                         reportDir: 'reports-stage/html',
@@ -362,7 +343,7 @@ pipeline {
                 echo "  Running SMOKE @smoke on PROD"
                 echo "========================================="
                 dir('qa-tests') {
-                    sh 'rm -rf allure-results reports reporting-labs'
+                    bat 'for %%D in (allure-results reports reporting-labs) do if exist "%%D" rmdir /s /q "%%D"'
                     withCredentials([
                         usernamePassword(credentialsId: 'prod-credentials',
                             usernameVariable: 'APP_USERNAME', passwordVariable: 'PASSWORD'),
@@ -376,31 +357,25 @@ pipeline {
                         string(credentialsId: 'PROD_TOKEN_DUEN_URL', variable: 'TOKEN_DUEN_URL'),
                         string(credentialsId: 'SCOPE', variable: 'SCOPE')
                     ]) {
-                        sh '''
-                            ENV=prod \
-                            BASE_URL=$BASE_URL \
-                            APP_USERNAME=$APP_USERNAME \
-                            PASSWORD=$PASSWORD \
-                            BOOKER_API_BASE_URL=$BOOKER_API_BASE_URL \
-                            GOREST_API_BASE_URL=$GOREST_API_BASE_URL \
-                            DUEN_API_BASE_URL=$DUEN_API_BASE_URL \
-                            AUTH_TOKEN=$AUTH_TOKEN \
-                            CLIENT_ID=$CLIENT_ID \
-                            CLIENT_SECRET=$CLIENT_SECRET \
-                            TOKEN_DUEN_URL=$TOKEN_DUEN_URL \
-                            SCOPE=$SCOPE \
-                            GRANT_TYPE=client_credentials \
-                            npx playwright test --project=chromium --grep @smoke
+                        bat '''
+                            @echo off
+                            set "ENV=prod"
+                            set "GRANT_TYPE=client_credentials"
+                            call npx playwright test --project=chromium --grep @smoke
                         '''
                     }
                 }
             }
             post {
                 always {
-                    sh 'mkdir -p reports-prod/html reports-prod/allure reports-prod/reportinglabs'
-                    sh 'cp -r qa-tests/reports/html-report/* reports-prod/html/ || true'
-                    sh 'allure generate qa-tests/allure-results --clean -o reports-prod/allure || true'
-                    sh 'cp -r qa-tests/reporting-labs/* reports-prod/reportinglabs/ || true'
+                    dir('reports-prod') { deleteDir() }
+                    bat '''
+                        @echo off
+                        mkdir reports-prod\\html reports-prod\\allure reports-prod\\reportinglabs
+                        if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-prod\\html" /E /I /Y
+                        if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-prod\\reportinglabs" /E /I /Y
+                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-prod\\allure
+                    '''
                     publishHTML(target: [
                         reportName: 'PROD Smoke - PW HTML Report',
                         reportDir: 'reports-prod/html',
@@ -438,6 +413,7 @@ pipeline {
                 def statusColor = buildStatus == 'SUCCESS' ? 'good' : 'danger'
 
                 // Slack Notification
+                if (env.ENABLE_SLACK == 'true') {
                 slackSend(
                     channel: env.SLACK_CHANNEL,
                     color: statusColor,
@@ -446,7 +422,7 @@ pipeline {
 
 *Overall: ${statusEmoji} ${buildStatus}*
 *Environment:* `${params.ENVIRONMENT}`
-*Branch:* `${env.BRANCH_NAME ?: 'main'}`
+*Branch:* `${env.BRANCH_NAME ?: 'master'}`
 *Build:* #${env.BUILD_NUMBER}
 *Duration:* ${currentBuild.durationString.replace(' and counting', '')}
 
@@ -454,6 +430,8 @@ pipeline {
 🔍 <${env.BUILD_URL}console|View Console Logs>
                     """
                 )
+
+                }
 
                 // Email Notification
                 emailext(
