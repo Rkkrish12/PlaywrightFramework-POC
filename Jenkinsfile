@@ -138,7 +138,7 @@ pipeline {
                         mkdir reports-dev\\html reports-dev\\allure reports-dev\\reportinglabs
                         if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-dev\\html" /E /I /Y
                         if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-dev\\reportinglabs" /E /I /Y
-                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-dev\\allure
+                        if exist qa-tests\\allure-results call "qa-tests\\node_modules\\.bin\\allure.cmd" generate qa-tests\\allure-results --clean -o reports-dev\\allure
                     '''
                     publishHTML(target: [
                         reportName: 'DEV Sanity - PW HTML Report',
@@ -214,7 +214,7 @@ pipeline {
                         mkdir reports-qa\\html reports-qa\\allure reports-qa\\reportinglabs
                         if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-qa\\html" /E /I /Y
                         if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-qa\\reportinglabs" /E /I /Y
-                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-qa\\allure
+                        if exist qa-tests\\allure-results call "qa-tests\\node_modules\\.bin\\allure.cmd" generate qa-tests\\allure-results --clean -o reports-qa\\allure
                     '''
                     publishHTML(target: [
                         reportName: 'QA Regression - PW HTML Report',
@@ -290,7 +290,7 @@ pipeline {
                         mkdir reports-stage\\html reports-stage\\allure reports-stage\\reportinglabs
                         if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-stage\\html" /E /I /Y
                         if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-stage\\reportinglabs" /E /I /Y
-                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-stage\\allure
+                        if exist qa-tests\\allure-results call "qa-tests\\node_modules\\.bin\\allure.cmd" generate qa-tests\\allure-results --clean -o reports-stage\\allure
                     '''
                     publishHTML(target: [
                         reportName: 'STAGE Sanity - PW HTML Report',
@@ -374,7 +374,7 @@ pipeline {
                         mkdir reports-prod\\html reports-prod\\allure reports-prod\\reportinglabs
                         if exist qa-tests\\reports\\html-report xcopy "qa-tests\\reports\\html-report" "reports-prod\\html" /E /I /Y
                         if exist qa-tests\\reporting-labs xcopy "qa-tests\\reporting-labs" "reports-prod\\reportinglabs" /E /I /Y
-                        if exist qa-tests\\allure-results call allure generate qa-tests\\allure-results --clean -o reports-prod\\allure
+                        if exist qa-tests\\allure-results call "qa-tests\\node_modules\\.bin\\allure.cmd" generate qa-tests\\allure-results --clean -o reports-prod\\allure
                     '''
                     publishHTML(target: [
                         reportName: 'PROD Smoke - PW HTML Report',
